@@ -27,4 +27,5 @@ urlpatterns = [
     path('pokemon/aller/', views.aller, name='aller'),
     path('pokemon/<int:numero>/', views.fiche, name='fiche'),
     path('equipes/', include('equipes.urls')),
+    path('combat/', include('combat.urls')),
 ]

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Combat</title>
+</head>
+<body>
+  <h1>{{ a.nom }} VS {{ b.nom }}</h1>
+
+  <ul>
+    {% for ligne in journal %}
+      <li>{{ ligne }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Gagnant : {{ gagnant.nom }}</h2>
+</body>
+</html>
