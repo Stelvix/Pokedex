@@ -1,18 +1,109 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>Combat</title>
-</head>
-<body>
-  <h1>{{ a.nom }} VS {{ b.nom }}</h1>
+{% extends 'pokemon/base.html' %}
 
-  <ul>
-    {% for ligne in journal %}
-      <li>{{ ligne }}</li>
-    {% endfor %}
-  </ul>
+{% block title %}Combat – Pokédex{% endblock %}
 
-  <h2>Gagnant : {{ gagnant.nom }}</h2>
-</body>
-</html>
+{% block content %}
+<style>
+  .poke-ligne img { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+  .poke-ligne.ko { opacity: .45; }
+  .poke-ligne.ko img { filter: grayscale(1); }
+  .camp.gagnant { outline: 4px solid #f2b705; }
+
+    #journal { padding: 4px 8px; }
+  .evt.cache { display: none; }
+  @keyframes apparition { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .evt.tour { text-align: center; margin: 20px 0 10px; }
+  .evt.tour span { background: #1f1f2e; color: #fff; padding: 4px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+
+  .evt.envoi { text-align: center; margin: 10px 0; }
+  .evt.envoi span { background: #fff3cd; border-radius: 999px; padding: 6px 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+  .evt.envoi img { width: 32px; height: 32px; image-rendering: pixelated; }
+
+  .evt.attaque { display: flex; margin: 8px 0; }
+  .evt.attaque.b { justify-content: flex-end; }
+  .evt.attaque .bulle { display: flex; align-items: center; gap: 12px; width: 78%; padding: 10px 14px; border-radius: 18px; }
+  .evt.attaque.a .bulle { background: #e8f0ff; border-bottom-left-radius: 4px; }
+  .evt.attaque.b .bulle { background: #ffe9ec; border-bottom-right-radius: 4px; }
+  .evt.attaque img { width: 48px; height: 48px; image-rendering: pixelated; object-fit: contain; }
+  .degats { color: #c62828; font-weight: 800; margin-left: 6px; }
+  .progress.mini { height: 8px; margin: 4px 0 2px; }
+
+  .evt.ko { text-align: center; margin: 12px 0; }
+  .evt.ko span { background: #1f1f2e; color: #fff; padding: 8px 20px; border-radius: 12px; font-weight: 800; display: inline-block; }
+</style>
+
+<div class="row justify-content-center g-4">
+  {% for camp in camps %}
+  <div class="col-md-6">
+    <div class="card camp shadow-sm border-0 rounded-4 {% if camp.gagne %}gagnant{% endif %}">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-3">{{ camp.nom }}{% if camp.gagne %} 🏆{% endif %}</h2>
+        {% for p in camp.pokemons %}
+          <div class="poke-ligne d-flex align-items-center gap-3 mb-3 {% if p.ko %}ko{% endif %}">
+            <img src="{{ p.image }}" alt="{{ p.nom }}">
+            <div class="flex-grow-1">
+              <div class="d-flex justify-content-between">
+                <strong>{{ p.nom|capfirst }}</strong>
+                {% if p.ko %}
+                  <span class="badge text-bg-dark">K.O.</span>
+                {% else %}
+                  <small>{{ p.pv }}/{{ p.pv_max }} PV</small>
+                {% endif %}
+              </div>
+              <div class="progress"><div class="progress-bar bg-success" style="width: {{ p.pct }}%"></div></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<p class="text-center fs-3 my-4">🏆 <strong>{{ gagnant_nom }}</strong> remporte le combat !</p>
+
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body p-4">
+        <h3 class="h5 mb-3">Déroulement du combat</h3>
+
+    <div id="journal">
+      {% for e in journal %}
+        {% if e.type == "tour" %}
+          <div class="evt tour"><span>Tour {{ e.numero }}</span></div>
+
+        {% elif e.type == "envoi" %}
+          <div class="evt envoi">
+            <span><img src="{{ e.image }}" alt=""> Équipe {{ e.equipe }} envoie {{ e.nom|capfirst }} !</span>
+          </div>
+
+        {% elif e.type == "attaque" %}
+          <div class="evt attaque {{ e.cote }}">
+            <div class="bulle">
+              <img src="{{ e.image }}" alt="">
+              <div class="flex-grow-1">
+                <div>
+                  <strong>{{ e.attaquant|capfirst }}</strong> attaque <strong>{{ e.cible|capfirst }}</strong>
+                  <span class="degats">-{{ e.degats }} PV</span>
+                </div>
+                <div class="progress mini"><div class="progress-bar bg-success" style="width: {{ e.pct }}%"></div></div>
+                <small>{{ e.cible|capfirst }} : {{ e.pv }}/{{ e.pv_max }} PV</small>
+              </div>
+            </div>
+          </div>
+
+        {% elif e.type == "ko" %}
+          <div class="evt ko"><span>💥 {{ e.nom|capfirst }} est K.O. !</span></div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-4">
+  <a href="{{ rejouer_url }}" class="btn btn-danger rounded-pill px-4 me-2">Rejouer</a>
+  <a href="{% url 'combat_choix' %}" class="btn btn-outline-danger rounded-pill px-4">Autres combattants</a>
+</div>
+
+
+{% endblock %}

@@ -20,6 +20,7 @@
         <p class="site-subtitle">251 Pokémon à découvrir</p>
       </div>
       <a class="eq-lien-header ms-auto" href="{% url 'equipes:liste' %}">Mes équipes</a>
+      <a class="eq-lien-header" href="{% url 'combat_choix' %}">Combat</a>
       <form class="recherche" action="{% url 'aller' %}" method="get">
         <label for="numero" class="visually-hidden">Numéro du Pokémon</label>
         <input id="numero" name="numero" type="number" min="1" max="251" required placeholder="N° (1-251)">
