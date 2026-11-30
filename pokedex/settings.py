@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     # projet pokemon
     'pokemon',
     'equipes',
+    'combat',
 ]
 
 MIDDLEWARE = [

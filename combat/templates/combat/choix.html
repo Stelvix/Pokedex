@@ -1,0 +1,49 @@
+{% extends 'pokemon/base.html' %}
+
+{% block title %}Combat – Pokédex{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body p-4 p-md-5">
+        <h1 class="h2 mb-4">Combat d'équipes</h1>
+
+        {% if erreur %}
+          <div class="alert alert-danger">{{ erreur }}</div>
+        {% endif %}
+
+        {% if equipes %}
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3 align-items-end mb-4">
+              <div class="col-md">
+                <label class="form-label fw-bold">Ton équipe</label>
+                <select name="a" class="form-select form-select-lg">
+                  {% for e in equipes %}
+                    <option value="{{ e.pk }}">{{ e.nom }} ({{ e.nb_pokemons }} Pokémon)</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-auto text-center fw-bold fs-4 pb-2">VS</div>
+              <div class="col-md">
+                <label class="form-label fw-bold">Adversaire</label>
+                <select name="b" class="form-select form-select-lg">
+                  <option value="ia">🤖 IA (équipe aléatoire)</option>
+                  {% for e in equipes %}
+                    <option value="{{ e.pk }}">{{ e.nom }} ({{ e.nb_pokemons }} Pokémon)</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-danger btn-lg rounded-pill px-5">Combattre !</button>
+          </form>
+        {% else %}
+          <p>Tu n'as pas encore d'équipe. Crée-en une pour pouvoir combattre.</p>
+          <a href="{% url 'equipes:liste' %}" class="btn btn-danger rounded-pill px-4">Aller à Mes équipes</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
