@@ -8,24 +8,32 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'pokemon/css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'pokemon/css/theme.css' %}?v=2">
   <link rel="stylesheet" href="{% static 'equipes/css/equipes.css' %}">
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container d-flex flex-wrap align-items-end justify-content-between gap-3">
-      <div>
-        <a class="site-title" href="/">Pokédex</a>
-        <p class="site-subtitle">251 Pokémon à découvrir</p>
+<header class="site-header">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+
+      <div class="d-flex align-items-center gap-3">
+        <a href="/" class="logo-lien" aria-label="Accueil Pokédex">
+          <img src="{% static 'pokemon/img/logo.png' %}" alt="Logo Pokédex" class="site-logo" style="height: 85px; width: auto; animation: flotteLogo 3s ease-in-out infinite;">
+        </a>
+        <div>
+          <a class="site-title" href="/">Pokédex</a>
+          <p class="site-subtitle">251 Pokémon à découvrir</p>
+        </div>
       </div>
       <a class="eq-lien-header ms-auto" href="{% url 'equipes:liste' %}">Mes équipes</a>
       <a class="eq-lien-header" href="{% url 'combat_choix' %}">Combat</a>
+
       <form class="recherche" action="{% url 'aller' %}" method="get">
         <label for="numero" class="visually-hidden">Numéro du Pokémon</label>
         <input id="numero" name="numero" type="number" min="1" max="251" required placeholder="N° (1-251)">
         <button type="submit">Aller</button>
       </form>
+
     </div>
   </header>
 
