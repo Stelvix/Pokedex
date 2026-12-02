@@ -1,5 +1,7 @@
 # Documentation des tests
 
+/!\ Attention : `Ce projet pokedex à été réalisé à 4 mais dans le cadre du cours sur les test et l'intégartion continue, moi Steeven j'ai écris des tests et mis en place un pipeline CI.`
+
 Pour les tests, j'utilise l'outil fourni par Django (`django.test`), qui repose sur `unittest`, le framework de test natif de Python. Chaque test tourne sur une base de données temporaire, créée au lancement puis supprimée à la fin, donc la vraie base n'est jamais touchée. Pour le test dans le navigateur, j'utilise Selenium avec Firefox.
 
 Pour lancer tous les tests :
