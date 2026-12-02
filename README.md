@@ -5,6 +5,7 @@ Ceci est un projet pokedex fait en python
 
 - [Données et recherche (installation, dépendances, fonctionnement des données)](docs/donnees.md)
 - [Gestion des équipes (création, règles, sauvegarde)](docs/equipes.md)
+- [Documentation sur les tests et pipeline CI. (CLIQUEZ ICI!!)](docs/documentation-tests.md)
 
 ### Notifications Discord – GitHub Webhook
 
