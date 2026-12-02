@@ -1,14 +1,30 @@
 from django.test import TestCase
 
-from pokemon.services.pokeaApiService import PokeaApiService
+from pokemon.models import Pokemon
+from pokemon.DTOs.pokemonDtos import PokemonDto
+from pokemon.Repository.pokemonRepository import PokemonRepository
 
 
-class PokeaApiServiceTest(TestCase):
+class PokemonTestCase(TestCase):
+    def test_repository_save_pokemon(self):
+        # Arrange : je prépare un PokemonDto
+        dto = PokemonDto(
+            numero=25,
+            nom="pikachu",
+            image="https://exemple.com/pikachu.png",
+            types=["electric"],
+            stats={"hp": 35, "attack": 55},
+            taille=4,
+            poids=60,
+            capacites=["static"],
+        )
 
-    def test_get_all_pokemons(self):
-        pokemons = PokeaApiService.getAllPokemons()
+        # Act : j'enregistre le DTO en base
+        pokemon, created = PokemonRepository.save(dto)
 
-        print(f"Nombre de Pokémon : {len(pokemons)}")
-
-        for pokemon in pokemons:
-            print(pokemon.numero, pokemon.nom)
+        # Assert : le Pokémon est bien créé en base avec les bonnes données
+        self.assertTrue(created)
+        self.assertEqual(Pokemon.objects.count(), 1)
+        self.assertEqual(pokemon.numero, 25)
+        self.assertEqual(pokemon.nom, "pikachu")
+        self.assertEqual(pokemon.types, ["electric"])

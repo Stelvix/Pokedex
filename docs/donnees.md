@@ -1,4 +1,4 @@
-# Données et recherche (Personne A — Steeven)
+# Données et recherche par numéro de pokemon (Steeven)
 
 Cette partie s'occupe de **récupérer les Pokémon**, de **les ranger dans la base de données** et de **les mettre à disposition** du reste de l'application (l'interface, faite par `Tifenn`).
 

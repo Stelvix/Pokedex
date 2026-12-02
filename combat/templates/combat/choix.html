@@ -29,7 +29,7 @@
               <div class="col-md">
                 <label class="form-label fw-bold">Adversaire</label>
                 <select name="b" class="form-select form-select-lg">
-                  <option value="ia">🤖 IA (équipe aléatoire)</option>
+                  <option value="ia">IA (équipe aléatoire)</option>
                   {% for e in equipes %}
                     <option value="{{ e.pk }}">{{ e.nom }} ({{ e.nb_pokemons }} Pokémon)</option>
                   {% endfor %}
