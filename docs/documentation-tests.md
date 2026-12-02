@@ -96,3 +96,33 @@ self.navigateur.find_element(By.CLASS_NAME, "eq-btn").click()
 message = self.navigateur.find_element(By.CLASS_NAME, "alert-success")
 self.assertIn("Team Rocket", message.text)
 ```
+
+## Intégration continue (CI)
+
+J'ai mis en place une CI avec GitHub Actions. Le fichier `.github/workflows/ci.yml` décrit ce que GitHub doit faire : à chaque push sur `main` et à chaque pull request, il prépare une machine Linux, installe Python et les dépendances du projet, puis lance tous les tests.
+
+Si un test échoue, la CI passe au rouge et on le voit tout de suite dans l'onglet « Actions » du repo et en bas de la pull request. Comme on travaille à quatre sur le projet, ça permet de vérifier qu'une modification ne casse pas ce qui marchait déjà avant de la fusionner dans `main`.
+
+Le test Selenium tourne aussi en CI : les machines Ubuntu de GitHub ont déjà Firefox installé, et le test s'exécute sans ouvrir de fenêtre.
+
+```yaml
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-python@v5
+    with:
+      python-version: "3.12"
+  - run: pip install -r requirements.txt
+  - run: python manage.py test
+```
+
+La machine prêtée par GitHub est vide au départ, c'est pour ça que les deux premières étapes sont nécessaires :
+
+- `actions/checkout@v4` récupère le code du repo sur la machine. Sans cette étape, il n'y aurait aucun fichier du projet et rien à tester.
+- `actions/setup-python@v5` installe la version de Python demandée, ici la 3.12, pour pouvoir ensuite installer les dépendances et lancer les tests.
+
+Ce sont des actions toutes prêtes fournies par GitHub. Le `@v4` et le `@v5` indiquent la version utilisée.
